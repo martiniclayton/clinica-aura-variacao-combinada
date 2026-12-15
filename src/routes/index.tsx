@@ -1,4 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  Hero as JcHero,
+  TrustBar,
+  CareMethod,
+  Technology,
+  Team,
+} from "@/components/aura/jc-sections";
+import { AvivahSpecialties } from "@/components/aura/avivah-sections";
+import { Structure as FusaroStructure } from "@/components/aura/fusaro-sections";
 import type { CSSProperties } from "react";
 
 import { BeforeAfter } from "@/components/aura/before-after";
@@ -61,20 +70,19 @@ function Index() {
     <BookingProvider>
       <SiteNav />
       <main id="inicio">
-        <Hero />
+        <JcHero />
         <ProceduresStrip />
+        <TrustBar />
+        <AvivahSpecialties />
         <Results />
-        <Specialties />
-        <Technologies />
-        <Gallery />
-        <Doctor />
-        <ClinicTour />
-        <HowItWorks />
-        <QuoteBanner />
+        <CareMethod />
+        <FusaroStructure />
+        <Technology />
+        <Team />
         <Testimonials />
         <Faq />
-        <Location />
         <FinalCta />
+        <Location />
       </main>
       <Footer />
     </BookingProvider>

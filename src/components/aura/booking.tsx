@@ -33,16 +33,18 @@ export type BookingRequest = {
   notes: string;
 };
 
-export function buildWhatsAppUrl(request: BookingRequest) {
-  const lines = [
-    `Olá! Gostaria de agendar uma avaliação na ${CLINIC.name}.`,
-    "",
-    `Nome: ${request.name}`,
-    `Telefone: ${request.phone}`,
-    `Interesse: ${request.treatment}`,
-    `Período preferido: ${request.period}`,
-  ];
-  if (request.notes) lines.push(`Observações: ${request.notes}`);
+export function buildWhatsAppUrl(request?: BookingRequest) {
+  const lines = [`Olá! Gostaria de agendar uma avaliação na ${CLINIC.name}.`];
+  if (request) {
+    lines.push(
+      "",
+      `Nome: ${request.name}`,
+      `Telefone: ${request.phone}`,
+      `Interesse: ${request.treatment}`,
+      `Período preferido: ${request.period}`,
+    );
+    if (request.notes) lines.push(`Observações: ${request.notes}`);
+  }
   return `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
@@ -171,7 +173,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
                     inputMode="tel"
                     autoComplete="tel"
                     maxLength={20}
-                    placeholder="(11) 90000-0000"
+                    placeholder="(11) 98427-6135"
                     aria-invalid={errors.phone ? true : undefined}
                     aria-describedby={errors.phone ? "booking-phone-error" : undefined}
                     className={fieldClass}

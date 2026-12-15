@@ -1,4 +1,4 @@
-const whatsappNumber = "5511999990000";
+const whatsappNumber = "5511999999999";
 const instagramUser = "clinicaaura";
 
 export type TreatmentCategory = "facial" | "corporal";

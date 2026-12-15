@@ -1,7 +1,6 @@
-import { Menu, X } from "lucide-react";
+import { CalendarDays, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { cn } from "@/lib/utils";
 import { CLINIC } from "@/config/clinica";
 
 import { useBooking } from "./booking";
@@ -29,29 +28,16 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  // Over the photo the bar is transparent with light text; once the page moves
-  // (or the mobile menu opens) it becomes frosted glass with ink text.
+  // Keep the logo and links legible over every section.
   const solid = forceSolid || scrolled || menuOpen;
-  const floating = forceSolid || scrolled;
 
   return (
     <header
       data-solid={solid}
-      className={cn(
-        "fixed z-40 transition-[top,left,right] duration-300 ease-calm",
-        floating ? "inset-x-0 top-0" : "inset-x-3 top-3 sm:inset-x-5 sm:top-5",
-      )}
+      className="fixed inset-x-0 top-3 z-40 px-3 transition-[top] duration-300 ease-calm sm:px-5 sm:top-5"
     >
-      <div
-        className={cn(
-          "mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm",
-          solid
-            ? "border-border/70 bg-background/75 text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md"
-            : "border-transparent bg-transparent text-primary-foreground",
-          menuOpen && "bg-background/95",
-        )}
-      >
-        <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
+      <div className="mx-auto w-full max-w-[1320px] rounded-full border border-border bg-background/95 text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md">
+        <div className="grid h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 sm:h-16 sm:gap-4 sm:px-7 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-2 lg:px-3 xl:px-7">
           <a
             href="/"
             className="flex w-fit items-center focus-visible:outline-hidden focus-visible:underline"
@@ -59,19 +45,16 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
             <img
               src="/media/aura-logo.svg"
               alt={CLINIC.name}
-              className={cn(
-                "h-8 w-auto max-w-[140px] transition-[filter] duration-300",
-                !solid && "brightness-0 invert",
-              )}
+              className="h-7 w-auto max-w-[112px] transition-[filter] duration-300 sm:h-8 sm:max-w-[140px] lg:max-w-[112px] xl:max-w-[140px]"
             />
           </a>
 
-          <nav aria-label="Navegação principal" className="hidden xl:block">
-            <ul className="flex items-center justify-center gap-6">
+          <nav aria-label="Navegação principal" className="hidden lg:block">
+            <ul className="flex items-center justify-center gap-2 lg:gap-2 xl:gap-3">
               {HEADER_LINKS.filter((link) => link.inline).map((link) => (
                 <li key={link.href}>
                   <a
-                    href={`/${link.href}`}
+                    href={link.href}
                     className="text-[0.8125rem] font-normal whitespace-nowrap opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-hidden focus-visible:underline"
                   >
                     {link.label}
@@ -83,10 +66,12 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
 
           <div className="flex items-center justify-end gap-2">
             <PillButton
-              variant="glass"
-              className="hidden h-10 px-5 sm:inline-flex"
+              variant="primary"
+              className="hidden h-10 gap-1 px-2 lg:inline-flex xl:gap-2 xl:px-4"
               onClick={() => openBooking()}
+              aria-label="Agendar avaliação"
             >
+              <CalendarDays className="size-4" strokeWidth={1.5} aria-hidden="true" />
               Agendar avaliação
             </PillButton>
             <button
@@ -95,7 +80,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
               aria-controls="menu-mobile"
               aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
               onClick={() => setMenuOpen((value) => !value)}
-              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-current/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current xl:hidden"
+              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-current/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current lg:hidden"
             >
               {menuOpen ? (
                 <X className="size-5" strokeWidth={1.5} aria-hidden="true" />
@@ -116,7 +101,7 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
               {HEADER_LINKS.map((link) => (
                 <li key={link.href} className="border-b border-border/70">
                   <a
-                    href={`/${link.href}`}
+                    href={link.href}
                     onClick={() => setMenuOpen(false)}
                     className="block py-4 text-base font-normal text-foreground"
                   >
@@ -125,16 +110,6 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
                 </li>
               ))}
             </ul>
-            <PillButton
-              variant="glass"
-              className="mt-5 w-full sm:hidden"
-              onClick={() => {
-                setMenuOpen(false);
-                openBooking();
-              }}
-            >
-              Agendar avaliação
-            </PillButton>
           </nav>
         ) : null}
       </div>

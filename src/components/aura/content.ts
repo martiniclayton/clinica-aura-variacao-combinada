@@ -248,13 +248,130 @@ export const NAV_LINKS = [
 // Menu do topo, na ordem da página. `inline` = aparece na barra em telas
 // largas; todos aparecem no menu aberto pelo botão.
 export const HEADER_LINKS = [
-  { label: "Antes e depois", href: "#resultados", inline: true },
-  { label: "Especialidades", href: "#procedimentos", inline: true },
-  { label: "Resultados reais", href: "#resultados-reais", inline: true },
-  { label: "Quem cuida de você", href: "#quem-cuida", inline: true },
-  { label: "Conheça a clínica", href: "#conheca", inline: true },
-  { label: "Como Funciona", href: "#clinica", inline: false },
+  { label: "Início", href: "#inicio", inline: true },
+  { label: "Especialidades", href: "#tratamentos", inline: true },
+  { label: "Resultados", href: "#resultados", inline: true },
+  { label: "Como funciona", href: "#como-funciona", inline: true },
+  { label: "Sobre", href: "#estrutura", inline: true },
+  { label: "Tecnologia", href: "#tecnologia", inline: true },
+  { label: "Equipe", href: "#equipe", inline: true },
   { label: "Depoimentos", href: "#depoimentos", inline: false },
-  { label: "FAQ", href: "#faq", inline: true },
-  { label: "Localização", href: "#localizacao", inline: true },
+  { label: "FAQ", href: "#faq", inline: false },
+  { label: "Localização", href: "#localizacao", inline: false },
+] as const;
+
+export const BEFORE_AFTER_PHOTOS = [
+  {
+    before: "/media/resultado-antes.jpg",
+    after: "/media/resultado-depois.jpg",
+  },
+] as const;
+
+// Esteira "Resultados reais": cada foto leva o nome do procedimento.
+// TROCAR: fotos ilustrativas. Use fotos reais de resultados da clínica.
+
+export const TEAM = [
+  {
+    name: "Dra. Helena Prado",
+    role: "Responsável técnica",
+    training: "Medicina · harmonização facial e estética avançada",
+    registration: "CRM-SP 148.372",
+    photo: "/media/dra-helena-consultorio.jpg",
+    imageAlt: "Retrato da Dra. Helena Prado, responsável técnica",
+  },
+  {
+    name: "Dra. Sofia Mendes",
+    role: "Dermatologia",
+    training: "Estética facial",
+    registration: "CRM-SP 162.845",
+    photo: "/media/galeria-1.jpg",
+    imageAlt: "Retrato da Dra. Sofia Mendes, dermatologista",
+  },
+  {
+    name: "Marina Duarte",
+    role: "Biomedicina estética",
+    training: "Protocolos corporais",
+    registration: "CRBM-SP 18.472",
+    photo: "/media/equipe-marina-duarte.jpg",
+    imageAlt: "Retrato de Marina Duarte, profissional de biomedicina estética",
+  },
+  {
+    name: "Paula Ribeiro",
+    role: "Fisioterapia dermatofuncional",
+    training: "Pós-procedimento",
+    registration: "CREFITO-SP 284.913",
+    photo: "/media/equipe-paula-ribeiro.jpg",
+    imageAlt: "Retrato de Paula Ribeiro, profissional de fisioterapia dermatofuncional",
+  },
+] as const;
+
+// ---------------------------------------------------------------------------
+// TROCAR: fotos TEMPORÁRIAS de banco de imagens (Unsplash). Substitua pelas
+// fotos reais do espaço da clínica, mantendo os arquivos em public/media.
+// ---------------------------------------------------------------------------
+
+export const CONVERSION_TREATMENTS = [
+  {
+    title: "Harmonização Facial",
+    image: "/media/tratamento-harmonizacao-sutil.jpg",
+    alt: "Avaliação individual de contorno facial",
+    description:
+      "Uma avaliação de proporções e possibilidades que respeita os traços e a expressão de cada pessoa.",
+  },
+  {
+    title: "Bioestimuladores de Colágeno",
+    image: "/media/tratamento-bioestimuladores-colageno.jpg",
+    alt: "Preparação de um protocolo de cuidado facial",
+    description:
+      "Planejamento individual para as necessidades da pele, com acompanhamento ao longo das etapas.",
+  },
+  {
+    title: "Toxina Botulínica",
+    image: "/media/tratamento-toxina-botulinica.jpg",
+    alt: "Avaliação das linhas de expressão",
+    description:
+      "Análise dos movimentos e das características individuais antes de conversar sobre possibilidades.",
+  },
+  {
+    title: "Preenchimento Facial",
+    image: "/media/galeria-1.jpg",
+    alt: "Avaliação facial em ambiente clínico",
+    description:
+      "Uma conversa sobre contorno e equilíbrio, com indicação definida após avaliação individual.",
+  },
+  {
+    title: "Skinbooster",
+    image: "/media/galeria-2.jpg",
+    alt: "Preparação para um cuidado facial",
+    description:
+      "Cuidado voltado à hidratação da pele, considerando suas características e necessidades.",
+  },
+  {
+    title: "Bioestimulação Corporal",
+    image: "/media/tratamento-bioestimulacao-corporal.jpg",
+    alt: "Avaliação individual da pele em área corporal",
+    description:
+      "Planejamento corporal definido conforme a região, a pele e os objetivos de cada pessoa.",
+  },
+  {
+    title: "Ultrassom Microfocado",
+    image: "/media/tratamento-ultrassom-microfocado.jpg",
+    alt: "Equipamento de ultrassom microfocado preparado para atendimento",
+    description:
+      "Tecnologia não invasiva indicada após avaliação da pele, da flacidez e das áreas de interesse.",
+  },
+  {
+    title: "Revitalização e Drenagem",
+    image: "/media/tratamento-revitalizacao-drenagem.jpg",
+    alt: "Preparação de ativos para cuidado corporal",
+    description:
+      "Cuidado corporal personalizado para apoiar a textura da pele e a sensação de leveza.",
+  },
+  {
+    title: "Cuidados de Pele",
+    image: "/media/banner-pele-natural.jpg",
+    alt: "Cuidado de pele em ambiente clínico",
+    description:
+      "Uma rotina de cuidados definida pela avaliação das necessidades e características da pele.",
+  },
 ] as const;
