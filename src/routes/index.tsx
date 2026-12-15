@@ -1,13 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Hero as JcHero,
-  TrustBar,
-  CareMethod,
-  Technology,
-  Team,
-} from "@/components/aura/jc-sections";
-import { AvivahSpecialties } from "@/components/aura/avivah-sections";
-import { Structure as FusaroStructure } from "@/components/aura/fusaro-sections";
 import type { CSSProperties } from "react";
 
 import { BeforeAfter } from "@/components/aura/before-after";
@@ -34,6 +25,15 @@ import { CONTAINER, SectionHeading } from "@/components/aura/section-heading";
 import { Specialties } from "@/components/aura/specialties";
 import { Technologies } from "@/components/aura/technologies";
 import { Footer } from "@/components/aura/footer";
+import {
+  AvivahSpecialties,
+  FusaroAbout,
+  JcHero,
+  JcHowItWorks,
+  JcTeam,
+  JcTechnology,
+  TrustBar,
+} from "@/components/aura/combined-sections";
 import {
   Accordion,
   AccordionContent,
@@ -75,10 +75,10 @@ function Index() {
         <TrustBar />
         <AvivahSpecialties />
         <Results />
-        <CareMethod />
-        <FusaroStructure />
-        <Technology />
-        <Team />
+        <JcHowItWorks />
+        <FusaroAbout />
+        <JcTechnology />
+        <JcTeam />
         <Testimonials />
         <Faq />
         <FinalCta />
