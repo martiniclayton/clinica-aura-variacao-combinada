@@ -1,0 +1,15 @@
+{
+  "name": "clinica-aura-variacao-combinada",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "martiniclayton/clinica-aura-variacao-estrutural": {
+          "permissions": {
+            "contents": "read"
+          }
+        }
+      }
+    }
+  }
+}
