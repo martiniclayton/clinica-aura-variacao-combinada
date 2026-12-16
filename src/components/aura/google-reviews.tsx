@@ -53,10 +53,12 @@ export function GoogleReviews() {
           {CLINIC.googleReviews.rating}
         </span>
         <div className="flex flex-col gap-1.5">
-          <Stars className="[&>svg]:size-5" />
+          {CLINIC.googleReviews.stars > 0 ? <Stars className="[&>svg]:size-5" /> : null}
           <span className="type-small flex items-center gap-2 text-muted-foreground">
             <GoogleMark className="size-4 shrink-0" />
-            {CLINIC.googleReviews.count} avaliações no Google
+            {CLINIC.googleReviews.count > 0
+              ? `${CLINIC.googleReviews.count} avaliações no Google`
+              : "Avaliações no Google"}
           </span>
         </div>
       </div>

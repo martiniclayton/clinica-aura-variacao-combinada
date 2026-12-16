@@ -1,5 +1,5 @@
-const whatsappNumber = "5511999999999";
-const instagramUser = "clinicaaura";
+const whatsappNumber = "0000000000";
+const instagramUser = "perfil-exemplo";
 
 export type TreatmentCategory = "facial" | "corporal";
 
@@ -33,29 +33,27 @@ export type Treatment = {
 
 export const CLINIC = {
   name: "Clínica Aura",
-  phone: "(11) 99999-0000",
+  phone: "(00) 00000-0000",
   phoneHref: `tel:+${whatsappNumber}`,
   whatsappNumber,
-  email: "contato@clinicaaura.com.br",
+  email: "contato@example.com",
   instagramUser,
   instagramUrl: `https://www.instagram.com/${instagramUser}/`,
-  hours: "Segunda a sexta, 9h às 19h · Sábado, 9h às 13h",
-  googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Aura+S%C3%A3o+Paulo",
-  avaliacaoGratuita: true,
-  avaliacaoTexto: "Avaliação gratuita e sem compromisso",
-  mostrarPrecos: true,
-  parcelamento: "Parcele em até 10x no cartão",
+  hours: "Horários mediante agendamento",
+  googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Aura",
+  avaliacaoGratuita: false,
+  avaliacaoTexto: "Agende sua avaliação",
+  mostrarPrecos: false,
+  parcelamento: "Consulte após avaliação",
   googleReviews: {
-    rating: "5,0",
-    stars: 5,
-    count: 128,
+    rating: "A confirmar",
+    stars: 0,
+    count: 0,
   },
   technologies: [
-    { name: "Ultraformer MPT", description: "Ultrassom microfocado para sustentação tecidual." },
-    { name: "Lavieen", description: "Tecnologia de laser para cuidado da qualidade da pele." },
-    { name: "Fotona", description: "Sistema versátil para protocolos faciais personalizados." },
-    { name: "MD Codes", description: "Abordagem de harmonização baseada em pontos anatômicos." },
+    { name: "Tecnologia facial", description: "Descrição do recurso a ser confirmada." },
+    { name: "Laser", description: "Descrição do recurso a ser confirmada." },
+    { name: "Equipamento estético", description: "Descrição do recurso a ser confirmada." },
   ],
 } as const;
 
@@ -450,16 +448,12 @@ export const TREATMENT_DATA: readonly Treatment[] = [
 ] as const;
 
 export const LOCATION = {
-  street: "Alameda Lorena, 1304 — Conjunto 82",
-  district: "Cerqueira César, São Paulo — SP",
-  zip: "CEP 01424-004",
-  fullAddress: "Alameda Lorena, 1304 — Conjunto 82, Cerqueira César, São Paulo — SP, CEP 01424-004",
-  mapsQuery: "Alameda Lorena, 1304 - Conjunto 82, Cerqueira César, São Paulo - SP, 01424-004",
-  hours: [
-    { days: "Segunda a sexta", time: "9h às 19h" },
-    { days: "Sábado", time: "9h às 13h" },
-    { days: "Domingo e feriados", time: "Fechado" },
-  ],
+  street: "Endereço da clínica",
+  district: "Cidade, UF",
+  zip: "CEP a confirmar",
+  fullAddress: "Endereço da clínica, Cidade — UF",
+  mapsQuery: "",
+  hours: [{ days: "Horários", time: "A confirmar" }],
 } as const;
 
 export function mapsEmbedUrl() {

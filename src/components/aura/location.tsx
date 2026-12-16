@@ -34,7 +34,7 @@ export function Location() {
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col gap-8 lg:col-span-5">
           <SectionHeading eyebrow="Localização" title="Onde estamos">
-            Atendimento com hora marcada em um endereço de fácil acesso, no coração de São Paulo.
+            Endereço e informações de atendimento serão atualizados.
           </SectionHeading>
 
           <dl className="flex flex-col">
@@ -73,25 +73,27 @@ export function Location() {
             </Row>
           </dl>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a
-              href={mapsDirectionsUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={pillButtonVariants({ variant: "primary" })}
-            >
-              <Navigation className="size-4" strokeWidth={1.5} aria-hidden="true" />
-              Como chegar
-            </a>
-            <a
-              href={mapsPlaceUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={pillButtonVariants({ variant: "outline" })}
-            >
-              Abrir no Google Maps
-            </a>
-          </div>
+          {LOCATION.mapsQuery ? (
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <a
+                href={mapsDirectionsUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pillButtonVariants({ variant: "primary" })}
+              >
+                <Navigation className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                Como chegar
+              </a>
+              <a
+                href={mapsPlaceUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pillButtonVariants({ variant: "outline" })}
+              >
+                Abrir no Google Maps
+              </a>
+            </div>
+          ) : null}
         </div>
 
         <div
@@ -99,14 +101,20 @@ export function Location() {
             "reveal min-h-[360px] overflow-hidden rounded-[20px] border border-border bg-muted lg:col-span-7 lg:min-h-[520px]",
           )}
         >
-          <iframe
-            title={`Mapa com a localização da ${CLINIC.name}`}
-            src={mapsEmbedUrl()}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-            className="block size-full min-h-[360px] border-0 lg:min-h-[520px]"
-          />
+          {LOCATION.mapsQuery ? (
+            <iframe
+              title={`Mapa com a localização da ${CLINIC.name}`}
+              src={mapsEmbedUrl()}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              className="block size-full min-h-[360px] border-0 lg:min-h-[520px]"
+            />
+          ) : (
+            <p className="flex min-h-[360px] items-center justify-center px-6 text-center type-small text-muted-foreground lg:min-h-[520px]">
+              Mapa será atualizado após a confirmação do endereço.
+            </p>
+          )}
         </div>
       </div>
     </section>

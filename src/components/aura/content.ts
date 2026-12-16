@@ -56,8 +56,7 @@ export const FAQS = [
   },
   {
     question: "Quais são os horários de atendimento?",
-    answer:
-      "Atendemos de segunda a sexta-feira, das 9h às 19h, e aos sábados, das 9h às 13h. Todos os horários são reservados individualmente para evitar espera e garantir atenção dedicada.",
+    answer: "Os horários serão confirmados diretamente com a clínica no momento do agendamento.",
   },
   {
     question: "Como são definidos os protocolos e valores?",
@@ -66,8 +65,7 @@ export const FAQS = [
   },
   {
     question: "Quanto tempo dura a sessão e preciso de afastamento?",
-    answer:
-      "A maior parte dos procedimentos dura entre 30 e 60 minutos e permite retorno breve às atividades habituais, seguindo cuidados simples entregues por escrito ao final do atendimento.",
+    answer: "A duração e os cuidados são informados após a avaliação individual.",
   },
   {
     question: "Como funciona o acompanhamento após a sessão?",
@@ -78,30 +76,27 @@ export const FAQS = [
 
 export const TESTIMONIALS = {
   featured: {
-    name: "Camila Rezende",
-    treatment: "Bioestimuladores e toxina botulínica",
-    tag: "Avaliação e Protocolo Facial",
-    date: "há 2 semanas",
-    quote:
-      "Na minha primeira consulta, eu ainda tinha receio de ficar com o rosto marcado ou artificial. A Dra. Helena analisou minhas expressões em movimento, explicou o porquê de cada etapa do protocolo e até descartou procedimentos que eu achava que precisava. O processo todo durou cerca de quarenta minutos, com muita calma, e semanas depois o resultado apareceu de forma tão gradual que parecia apenas uma pele bem descansada.",
+    name: "Nome do depoimento",
+    treatment: "Procedimento",
+    tag: "Depoimento",
+    date: "Data a confirmar",
+    quote: "Texto do depoimento a ser inserido após aprovação.",
   },
-  // TROCAR: o tratamento de cada paciente abaixo é um exemplo.
+  // TROCAR: os depoimentos abaixo são campos de exemplo.
   others: [
     {
-      name: "Mariana Teixeira",
-      treatment: "Ultrassom Microfocado",
-      tag: "Ultrassom Microfocado",
-      date: "há 1 mês",
-      quote:
-        "O acompanhamento nos dias seguintes foi o que mais me deu tranquilidade. Recebi as orientações por escrito logo ao sair e, na revisão de quinze dias, cada detalhe da recuperação foi conferido com atenção.",
+      name: "Nome do depoimento 1",
+      treatment: "Procedimento",
+      tag: "Depoimento",
+      date: "Data a confirmar",
+      quote: "Texto do depoimento a ser inserido após aprovação.",
     },
     {
-      name: "Beatriz Moura",
-      treatment: "Harmonização Sutil",
-      tag: "Harmonização Sutil",
-      date: "há 3 semanas",
-      quote:
-        "Fui atendida exatamente no horário marcado, sem sala de espera cheia. O ambiente silencioso e a escuta atenta da equipe tornaram a consulta leve do início ao fim.",
+      name: "Nome do depoimento 2",
+      treatment: "Procedimento",
+      tag: "Depoimento",
+      date: "Data a confirmar",
+      quote: "Texto do depoimento a ser inserido após aprovação.",
     },
   ],
 } as const;
@@ -235,24 +230,27 @@ export const CLINIC_PHOTOS = [
 // Rodapé
 export const NAV_LINKS = [
   { label: "Início", href: "#inicio" },
-  { label: "Especialidades", href: "#procedimentos" },
-  { label: "Resultados reais", href: "#resultados-reais" },
-  { label: "Quem cuida de você", href: "#quem-cuida" },
-  { label: "Conheça a clínica", href: "#conheca" },
-  { label: "Como Funciona", href: "#clinica" },
+  { label: "Especialidades", href: "#especialidades" },
+  { label: "Resultados", href: "#resultados" },
+  { label: "Como funciona", href: "#como-funciona" },
+  { label: "Sobre", href: "#sobre" },
+  { label: "Tecnologia", href: "#tecnologia" },
+  { label: "Equipe", href: "#equipe" },
   { label: "Depoimentos", href: "#depoimentos" },
-  { label: "Dúvidas Frequentes", href: "#faq" },
+  { label: "Dúvidas frequentes", href: "#faq" },
+  { label: "Agendamento", href: "#agendamento" },
   { label: "Localização", href: "#localizacao" },
+  { label: "Contato", href: "#contato" },
 ] as const;
 
 // Menu do topo, na ordem da página. `inline` = aparece na barra em telas
 // largas; todos aparecem no menu aberto pelo botão.
 export const HEADER_LINKS = [
   { label: "Início", href: "#inicio", inline: true },
-  { label: "Especialidades", href: "#tratamentos", inline: true },
+  { label: "Especialidades", href: "#especialidades", inline: true },
   { label: "Resultados", href: "#resultados", inline: true },
   { label: "Como funciona", href: "#como-funciona", inline: true },
-  { label: "Sobre", href: "#estrutura", inline: true },
+  { label: "Sobre", href: "#sobre", inline: true },
   { label: "Tecnologia", href: "#tecnologia", inline: true },
   { label: "Equipe", href: "#equipe", inline: true },
   { label: "Depoimentos", href: "#depoimentos", inline: false },
