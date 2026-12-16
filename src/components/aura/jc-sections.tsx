@@ -45,7 +45,7 @@ export function JcHero() {
             <h1 className="type-display mt-3 max-w-2xl text-foreground sm:mt-7">
               Naturalidade, cuidado e precisão em cada detalhe
             </h1>
-            <p className="mt-4 font-medium text-foreground">Estética facial e corporal</p>
+            <p className="type-small mt-4 font-medium text-foreground">Estética facial e corporal</p>
             <p className="type-body mt-2 max-w-lg text-muted-foreground">
               Avaliação individual e cuidados pensados para respeitar seus objetivos.
             </p>
@@ -272,7 +272,7 @@ export function JcTeam() {
             >
               <div
                 aria-hidden="true"
-                className="mb-4 flex size-20 items-center justify-center rounded-full border border-border bg-muted text-sm font-semibold text-foreground"
+                className="mb-4 flex size-20 items-center justify-center rounded-full border border-border bg-muted type-small font-medium text-foreground"
               >
                 {String(index + 1).padStart(2, "0")}
               </div>
