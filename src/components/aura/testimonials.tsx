@@ -24,9 +24,9 @@ function Author({ name, treatment, date }: { name: string; treatment: string; da
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="type-title text-foreground">{name}</span>
         <span className="type-small text-muted-foreground">{treatment}</span>
-        <span className="text-xs text-muted-foreground">{date}</span>
+        <span className="type-eyebrow text-muted-foreground">{date}</span>
       </div>
-      <span className="text-xs font-medium text-muted-foreground">Relato</span>
+      <span className="type-eyebrow text-muted-foreground">Relato</span>
     </footer>
   );
 }
@@ -58,7 +58,7 @@ export function Testimonials() {
                   {featured.tag}
                 </span>
               </div>
-              <blockquote className="text-[clamp(1.0625rem,0.95rem+0.5vw,1.3125rem)] leading-[1.6] font-light text-pretty">
+              <blockquote className="type-body text-foreground">
                 “{featured.quote}”
               </blockquote>
             </div>
