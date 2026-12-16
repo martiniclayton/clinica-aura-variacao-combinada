@@ -105,7 +105,7 @@ export function TrustBar() {
           <div key={label} className="flex items-start gap-3 px-1 sm:items-center sm:px-2">
             <Icon className="mt-0.5 size-5 shrink-0 text-foreground sm:mt-0" aria-hidden="true" />
             <p className="text-foreground">
-              <span className="type-title block">
+              <span className="type-title block font-normal">
                 {value} · {label}
               </span>
               <span className="type-small text-muted-foreground">{detail}</span>
