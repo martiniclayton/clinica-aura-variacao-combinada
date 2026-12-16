@@ -96,7 +96,7 @@ function ProceduresStrip() {
             {[...PROCEDURES_STRIP, ...PROCEDURES_STRIP, ...PROCEDURES_STRIP].map((name, index) => (
               <li
                 key={`${name}-${index}`}
-                className="flex shrink-0 items-center gap-8 pr-8 text-[0.8125rem] font-medium tracking-[0.02em] whitespace-nowrap text-muted-foreground sm:gap-12 sm:pr-12"
+                className="flex shrink-0 items-center gap-8 pr-8 type-small font-medium whitespace-nowrap text-muted-foreground sm:gap-12 sm:pr-12"
               >
                 {name}
                 <span aria-hidden="true" className="size-1 rounded-full bg-input" />
@@ -129,7 +129,7 @@ function Results() {
             beforeAlt="Imagem ilustrativa antes do cuidado facial"
             afterAlt="Imagem ilustrativa depois do cuidado facial"
           />
-          <p className="text-[0.8125rem] leading-relaxed font-normal text-muted-foreground">
+          <p className="type-small text-muted-foreground">
             Imagens ilustrativas, não correspondem a resultados de pacientes da clínica.
           </p>
         </div>
