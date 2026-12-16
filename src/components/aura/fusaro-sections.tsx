@@ -163,7 +163,7 @@ export function FusaroAbout() {
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <figcaption className="px-4 py-3 text-base font-medium text-foreground">
+                <figcaption className="type-title px-4 py-3 text-foreground">
                   {photo.title}
                 </figcaption>
               </figure>
