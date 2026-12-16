@@ -156,8 +156,8 @@ export function JcHowItWorks() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="type-title text-foreground">{title}</h3>
-                  <p className="type-small mt-1 text-muted-foreground">{description}</p>
+                  <h3 className="type-small font-medium text-foreground">{title}</h3>
+                  <p className="type-body mt-1 text-muted-foreground">{description}</p>
                 </div>
               </li>
             ))}
