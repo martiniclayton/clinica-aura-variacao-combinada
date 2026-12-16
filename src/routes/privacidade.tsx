@@ -55,7 +55,7 @@ function PrivacyRoute() {
           {
             title: "Contato",
             paragraphs: [
-              `Para exercer direitos ou tirar dúvidas sobre privacidade, entre em contato pelo e-mail ${CLINIC.email}.`,
+              "Para exercer seus direitos ou esclarecer dúvidas sobre privacidade, utilize o canal WhatsApp disponibilizado neste site.",
             ],
           },
         ]}

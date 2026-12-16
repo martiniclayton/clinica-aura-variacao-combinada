@@ -1,10 +1,11 @@
-import { Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Navigation } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 import { CLINIC, LOCATION, mapsDirectionsUrl, mapsEmbedUrl, mapsPlaceUrl } from "@/config/clinica";
 
 import { pillButtonVariants } from "./pill-button";
+import { buildWhatsAppUrl } from "./booking";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
 function Row({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
@@ -34,7 +35,7 @@ export function Location() {
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-16`}>
         <div className="reveal flex flex-col gap-8 lg:col-span-5">
           <SectionHeading eyebrow="Localização" title="Onde estamos">
-            Endereço e informações de atendimento serão atualizados.
+            Encontre a clínica e confira os horários para planejar sua visita com tranquilidade.
           </SectionHeading>
 
           <dl className="flex flex-col">
@@ -56,19 +57,16 @@ export function Location() {
               ))}
             </Row>
             <Row
-              icon={<Phone className="size-4" strokeWidth={1.5} aria-hidden="true" />}
-              title="Telefone e WhatsApp"
+              icon={<MessageCircle className="size-4" strokeWidth={1.5} aria-hidden="true" />}
+              title="Contato"
             >
-              <a href={CLINIC.phoneHref} className={LINK}>
-                Telefone: {CLINIC.phone}
-              </a>
               <a
-                href={`https://wa.me/${CLINIC.whatsappNumber}`}
+                href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={LINK}
               >
-                WhatsApp: {CLINIC.phone}
+                WhatsApp
               </a>
             </Row>
           </dl>
@@ -101,20 +99,14 @@ export function Location() {
             "reveal min-h-[360px] overflow-hidden rounded-[20px] border border-border bg-muted lg:col-span-7 lg:min-h-[520px]",
           )}
         >
-          {LOCATION.mapsQuery ? (
-            <iframe
-              title={`Mapa com a localização da ${CLINIC.name}`}
-              src={mapsEmbedUrl()}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-              className="block size-full min-h-[360px] border-0 lg:min-h-[520px]"
-            />
-          ) : (
-            <p className="flex min-h-[360px] items-center justify-center px-6 text-center type-small text-muted-foreground lg:min-h-[520px]">
-              Mapa será atualizado após a confirmação do endereço.
-            </p>
-          )}
+          <iframe
+            title={`Mapa com a localização da ${CLINIC.name}`}
+            src={mapsEmbedUrl()}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="block size-full min-h-[360px] border-0 lg:min-h-[520px]"
+          />
         </div>
       </div>
     </section>

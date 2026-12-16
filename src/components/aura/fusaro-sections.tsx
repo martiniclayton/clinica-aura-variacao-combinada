@@ -142,8 +142,9 @@ export function FusaroAbout() {
   return (
     <section id="sobre" className="scroll-mt-24 bg-background py-14 sm:py-20">
       <div className={CONTAINER}>
-        <SectionHeading eyebrow="Estrutura" title="Espaços preparados para acolher">
-          Ambientes tranquilos para conversar, planejar e receber cada pessoa com cuidado.
+        <SectionHeading eyebrow="Clínica Aura" title="Cuidado pensado para acolher">
+          Na Clínica Aura, cada espaço apoia uma experiência tranquila: da conversa inicial ao
+          acompanhamento, com privacidade, atenção e conforto em cada etapa.
         </SectionHeading>
         <Carousel
           label="estrutura e ambientes da clínica"

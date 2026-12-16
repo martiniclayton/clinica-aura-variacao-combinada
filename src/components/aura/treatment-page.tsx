@@ -62,7 +62,7 @@ function TreatmentCard({ treatment }: { treatment: Treatment }) {
 export function TreatmentPage({ treatment }: { treatment: Treatment }) {
   const { openBooking } = useBooking();
   const whatsappMessage = `Olá! Quero agendar uma avaliação para ${treatment.title}.`;
-  const whatsappUrl = `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
   const others = TREATMENT_DATA.filter((item) => item.slug !== treatment.slug);
 
   return (

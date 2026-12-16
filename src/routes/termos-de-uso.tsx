@@ -54,7 +54,9 @@ function TermsRoute() {
           },
           {
             title: "Contato",
-            paragraphs: [`Dúvidas sobre estes termos podem ser enviadas para ${CLINIC.email}.`],
+            paragraphs: [
+              "Dúvidas sobre estes termos podem ser encaminhadas pelo canal WhatsApp disponibilizado neste site.",
+            ],
           },
         ]}
       />

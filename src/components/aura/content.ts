@@ -56,7 +56,8 @@ export const FAQS = [
   },
   {
     question: "Quais são os horários de atendimento?",
-    answer: "Os horários serão confirmados diretamente com a clínica no momento do agendamento.",
+    answer:
+      "Atendemos de segunda a sexta, das 9h às 18h, e aos sábados, das 9h às 13h. Os horários são agendados previamente.",
   },
   {
     question: "Como são definidos os protocolos e valores?",
@@ -76,27 +77,29 @@ export const FAQS = [
 
 export const TESTIMONIALS = {
   featured: {
-    name: "Nome do depoimento",
-    treatment: "Procedimento",
-    tag: "Depoimento",
-    date: "Data a confirmar",
-    quote: "Texto do depoimento a ser inserido após aprovação.",
+    name: "Camila R.",
+    treatment: "Avaliação e cuidado facial",
+    tag: "Relato ilustrativo",
+    date: "Novembro de 2026",
+    quote:
+      "Fui recebida com atenção e tive espaço para explicar o que buscava. Saí com um plano claro, sem pressa e com todas as etapas bem explicadas.",
   },
-  // TROCAR: os depoimentos abaixo são campos de exemplo.
   others: [
     {
-      name: "Nome do depoimento 1",
-      treatment: "Procedimento",
-      tag: "Depoimento",
-      date: "Data a confirmar",
-      quote: "Texto do depoimento a ser inserido após aprovação.",
+      name: "Mariana L.",
+      treatment: "Protocolo de cuidado da pele",
+      tag: "Relato ilustrativo",
+      date: "Outubro de 2026",
+      quote:
+        "Gostei da explicação sobre cada opção e dos cuidados depois da sessão. O acompanhamento deixou tudo mais tranquilo.",
     },
     {
-      name: "Nome do depoimento 2",
-      treatment: "Procedimento",
-      tag: "Depoimento",
-      date: "Data a confirmar",
-      quote: "Texto do depoimento a ser inserido após aprovação.",
+      name: "Renata M.",
+      treatment: "Avaliação corporal",
+      tag: "Relato ilustrativo",
+      date: "Setembro de 2026",
+      quote:
+        "O atendimento foi acolhedor e organizado. Recebi orientações objetivas e um plano pensado para minhas necessidades.",
     },
   ],
 } as const;
@@ -270,36 +273,40 @@ export const BEFORE_AFTER_PHOTOS = [
 
 export const TEAM = [
   {
-    name: "Dra. Helena Prado",
+    name: "Dra. Helena Duarte",
     role: "Responsável técnica",
-    training: "Medicina · harmonização facial e estética avançada",
-    registration: "CRM-SP 148.372",
+    training: "Avaliação clínica e planejamento de cuidados",
+    description:
+      "Coordena as avaliações e acompanha a construção de planos individualizados, com atenção à segurança, à naturalidade e aos objetivos de cada pessoa.",
     photo: "/media/dra-helena-consultorio.jpg",
-    imageAlt: "Retrato da Dra. Helena Prado, responsável técnica",
+    imageAlt: "Retrato ilustrativo da Dra. Helena Duarte, responsável técnica",
   },
   {
-    name: "Dra. Sofia Mendes",
-    role: "Dermatologia",
-    training: "Estética facial",
-    registration: "CRM-SP 162.845",
+    name: "Dra. Sofia Martins",
+    role: "Estética facial",
+    training: "Avaliação da pele e protocolos faciais",
+    description:
+      "Apoia o planejamento facial com escuta atenta, avaliação das características da pele e orientações claras em cada etapa.",
     photo: "/media/galeria-1.jpg",
-    imageAlt: "Retrato da Dra. Sofia Mendes, dermatologista",
+    imageAlt: "Retrato ilustrativo da Dra. Sofia Martins, profissional de estética facial",
   },
   {
-    name: "Marina Duarte",
+    name: "Marina Costa",
     role: "Biomedicina estética",
-    training: "Protocolos corporais",
-    registration: "CRBM-SP 18.472",
+    training: "Protocolos faciais e corporais",
+    description:
+      "Contribui para protocolos estéticos individualizados e para o acompanhamento atento das orientações de cuidado.",
     photo: "/media/equipe-marina-duarte.jpg",
-    imageAlt: "Retrato de Marina Duarte, profissional de biomedicina estética",
+    imageAlt: "Retrato ilustrativo de Marina Costa, profissional de biomedicina estética",
   },
   {
-    name: "Paula Ribeiro",
+    name: "Paula Azevedo",
     role: "Fisioterapia dermatofuncional",
     training: "Pós-procedimento",
-    registration: "CREFITO-SP 284.913",
+    description:
+      "Atua em cuidados complementares e orientações de bem-estar, respeitando as necessidades e o ritmo de cada pessoa.",
     photo: "/media/equipe-paula-ribeiro.jpg",
-    imageAlt: "Retrato de Paula Ribeiro, profissional de fisioterapia dermatofuncional",
+    imageAlt: "Retrato ilustrativo de Paula Azevedo, fisioterapeuta dermatofuncional",
   },
 ] as const;
 

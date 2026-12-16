@@ -1,7 +1,7 @@
 import { CLINIC, LOCATION } from "@/config/clinica";
 
 import { NAV_LINKS } from "./content";
-import { useBooking } from "./booking";
+import { buildWhatsAppUrl, useBooking } from "./booking";
 import { CONTAINER } from "./section-heading";
 
 export function Footer() {
@@ -50,22 +50,13 @@ export function Footer() {
               <div className="flex flex-col gap-3">
                 <p className="type-small text-muted-foreground">{LOCATION.fullAddress}</p>
                 <p className="type-small text-muted-foreground">{CLINIC.hours}</p>
-                <a href={CLINIC.phoneHref} className={linkClass}>
-                  Telefone: {CLINIC.phone}
-                </a>
-                <a href={`mailto:${CLINIC.email}`} className={linkClass}>
-                  {CLINIC.email}
-                </a>
-                <a href={`https://wa.me/${CLINIC.whatsappNumber}`} className={linkClass}>
-                  WhatsApp: {CLINIC.phone}
-                </a>
                 <a
-                  href={CLINIC.instagramUrl}
+                  href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkClass}
                 >
-                  Instagram @{CLINIC.instagramUser}
+                  WhatsApp
                 </a>
               </div>
             </div>

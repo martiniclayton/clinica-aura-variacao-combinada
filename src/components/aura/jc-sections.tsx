@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, ShieldCheck, Star, UsersRound } fr
 import { CLINIC } from "@/config/clinica";
 
 import { buildWhatsAppUrl } from "./booking";
+import { TEAM } from "./content";
 import { WhatsAppIcon } from "./whatsapp-icon";
 import { pillButtonVariants } from "./pill-button";
 import { CONTAINER } from "./section-heading";
@@ -77,10 +78,20 @@ export function JcHero() {
 
 export function TrustBar() {
   const items = [
-    { icon: Star, label: "Avaliações no Google", detail: "Avaliações de pacientes" },
-    { icon: CalendarDays, label: "Experiência", detail: "Tempo de atuação" },
-    { icon: UsersRound, label: "Pacientes atendidos", detail: "Cuidado individualizado" },
-    { icon: ShieldCheck, label: "Responsável técnica", detail: "Informações profissionais" },
+    { icon: Star, value: "4", label: "Etapas de cuidado", detail: "Da escuta ao acompanhamento" },
+    { icon: CalendarDays, value: "3", label: "Pilares", detail: "Acolhimento, critério e cuidado" },
+    {
+      icon: UsersRound,
+      value: "1",
+      label: "Plano individual",
+      detail: "Construído para cada objetivo",
+    },
+    {
+      icon: ShieldCheck,
+      value: "100%",
+      label: "Avaliação individualizada",
+      detail: "Indicações feitas caso a caso",
+    },
   ];
 
   return (
@@ -90,11 +101,13 @@ export function TrustBar() {
       className="border-y border-border bg-secondary py-5 sm:py-6"
     >
       <div className={`${CONTAINER} grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6`}>
-        {items.map(({ icon: Icon, label, detail }) => (
+        {items.map(({ icon: Icon, value, label, detail }) => (
           <div key={label} className="flex items-start gap-3 px-1 sm:items-center sm:px-2">
             <Icon className="mt-0.5 size-5 shrink-0 text-foreground sm:mt-0" aria-hidden="true" />
             <p className="text-foreground">
-              <span className="type-small block">{label}</span>
+              <span className="type-title block">
+                {value} · {label}
+              </span>
               <span className="type-body text-muted-foreground">{detail}</span>
             </p>
           </div>
@@ -198,17 +211,11 @@ export function JcTechnology() {
   );
 }
 
-const team = [
-  { name: "Nome da profissional", role: "Responsável técnica" },
-  { name: "Nome da profissional", role: "Área de atuação" },
-  { name: "Nome da profissional", role: "Área de atuação" },
-  { name: "Nome da profissional", role: "Área de atuação" },
-];
-
 export function JcTeam() {
   const ref = useRef<HTMLDivElement>(null);
   const scroll = (direction: number) =>
     ref.current?.scrollBy({ left: direction * 280, behavior: "smooth" });
+  const lead = TEAM[0];
 
   return (
     <section
@@ -220,7 +227,7 @@ export function JcTeam() {
           <div className="flex justify-center lg:col-span-6 lg:justify-start">
             <img
               src="/media/dra-helena-consultorio.jpg"
-              alt="Imagem ilustrativa da profissional responsável"
+              alt={lead.imageAlt}
               className="h-[280px] w-[220px] rounded-[24px] border border-border object-cover object-center"
             />
           </div>
@@ -228,10 +235,9 @@ export function JcTeam() {
             <span className="type-eyebrow inline-flex rounded-full border border-border px-4 py-2 text-muted-foreground">
               Profissional responsável
             </span>
-            <h2 className="type-headline mt-6 text-foreground">Nome da profissional</h2>
-            <p className="type-body mt-3 text-muted-foreground">
-              Descrição da profissional responsável.
-            </p>
+            <h2 className="type-headline mt-6 text-foreground">{lead.name}</h2>
+            <p className="type-title mt-2 text-foreground">{lead.role}</p>
+            <p className="type-body mt-3 text-muted-foreground">{lead.description}</p>
           </div>
         </div>
         <div className="mt-8 flex items-end justify-between">
@@ -259,7 +265,7 @@ export function JcTeam() {
           ref={ref}
           className="scrollbar-none -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 scroll-px-5 sm:-mx-8 sm:px-8 sm:scroll-px-8"
         >
-          {team.map((member, index) => (
+          {TEAM.map((member, index) => (
             <article
               key={`${member.role}-${index}`}
               className="w-[78vw] shrink-0 snap-start rounded-[20px] border border-border bg-card p-5 sm:w-[280px]"
@@ -272,6 +278,7 @@ export function JcTeam() {
               </div>
               <h4 className="type-title text-foreground">{member.name}</h4>
               <p className="type-small mt-1 text-muted-foreground">{member.role}</p>
+              <p className="type-small mt-3 text-muted-foreground">{member.description}</p>
             </article>
           ))}
         </div>

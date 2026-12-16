@@ -1,5 +1,5 @@
 import { TESTIMONIALS } from "./content";
-import { GoogleReviews, Stars } from "./google-reviews";
+import { ReviewSummary, Stars } from "./google-reviews";
 import { revealDelay } from "./reveal";
 import { CONTAINER, SectionHeading } from "./section-heading";
 
@@ -26,7 +26,7 @@ function Author({ name, treatment, date }: { name: string; treatment: string; da
         <span className="type-small text-muted-foreground">{treatment}</span>
         <span className="text-xs text-muted-foreground">{date}</span>
       </div>
-      <span className="text-xs font-medium text-muted-foreground">Google</span>
+      <span className="text-xs font-medium text-muted-foreground">Relato</span>
     </footer>
   );
 }
@@ -41,12 +41,12 @@ export function Testimonials() {
     >
       <div className={CONTAINER}>
         <div className="reveal flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading eyebrow="Depoimentos de Pacientes" title="O que dizem sobre nós">
-            Relatos de quem já passou pelo atendimento e acompanhou cada etapa com tranquilidade,
-            escuta e clareza.
+          <SectionHeading eyebrow="Relatos ilustrativos" title="Uma experiência de cuidado">
+            Exemplos de relatos para apresentar a experiência de atendimento; não representam
+            avaliações reais de pacientes.
           </SectionHeading>
 
-          <GoogleReviews />
+          <ReviewSummary />
         </div>
 
         <div className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-12 lg:gap-5">

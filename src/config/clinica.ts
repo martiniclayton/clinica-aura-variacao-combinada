@@ -1,6 +1,3 @@
-const whatsappNumber = "0000000000";
-const instagramUser = "perfil-exemplo";
-
 export type TreatmentCategory = "facial" | "corporal";
 
 export type Treatment = {
@@ -33,27 +30,32 @@ export type Treatment = {
 
 export const CLINIC = {
   name: "Clínica Aura",
-  phone: "(00) 00000-0000",
-  phoneHref: `tel:+${whatsappNumber}`,
-  whatsappNumber,
-  email: "contato@example.com",
-  instagramUser,
-  instagramUrl: `https://www.instagram.com/${instagramUser}/`,
-  hours: "Horários mediante agendamento",
-  googleReviewsUrl: "https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Aura",
+  hours: "Segunda a sexta, das 9h às 18h · Sábados, das 9h às 13h",
   avaliacaoGratuita: false,
   avaliacaoTexto: "Agende sua avaliação",
   mostrarPrecos: false,
   parcelamento: "Consulte após avaliação",
-  googleReviews: {
-    rating: "A confirmar",
-    stars: 0,
-    count: 0,
+  reviewSummary: {
+    rating: 5,
+    stars: 5,
+    count: 3,
   },
   technologies: [
-    { name: "Tecnologia facial", description: "Descrição do recurso a ser confirmada." },
-    { name: "Laser", description: "Descrição do recurso a ser confirmada." },
-    { name: "Equipamento estético", description: "Descrição do recurso a ser confirmada." },
+    {
+      name: "Ultrassom microfocado",
+      description:
+        "Energia focada em profundidades selecionadas para apoiar o cuidado da firmeza e do contorno, conforme avaliação.",
+    },
+    {
+      name: "Laser e luz",
+      description:
+        "Recursos de luz podem integrar protocolos para textura e tonalidade da pele, com parâmetros definidos individualmente.",
+    },
+    {
+      name: "Análise digital da pele",
+      description:
+        "Imagens ampliadas ajudam a observar textura e tonalidade, complementando a conversa e a avaliação profissional.",
+    },
   ],
 } as const;
 
@@ -448,12 +450,12 @@ export const TREATMENT_DATA: readonly Treatment[] = [
 ] as const;
 
 export const LOCATION = {
-  street: "Endereço da clínica",
-  district: "Cidade, UF",
-  zip: "CEP a confirmar",
-  fullAddress: "Endereço da clínica, Cidade — UF",
-  mapsQuery: "",
-  hours: [{ days: "Horários", time: "A confirmar" }],
+  fullAddress: "Rua das Acácias, 248, sala 504 — Centro, Campinas/SP",
+  mapsQuery: "Rua das Acácias, 248, sala 504, Centro, Campinas, SP",
+  hours: [
+    { days: "Segunda a sexta", time: "9h às 18h" },
+    { days: "Sábado", time: "9h às 13h" },
+  ],
 } as const;
 
 export function mapsEmbedUrl() {

@@ -109,7 +109,7 @@ export function AvivahSpecialties() {
         <div
           role="tablist"
           aria-label="Especialidades"
-          className="scrollbar-none mt-8 flex gap-2 overflow-x-auto pb-2"
+          className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
         >
           {(Object.keys(specialties) as Specialty[]).map((tab) => (
             <button
@@ -119,7 +119,7 @@ export function AvivahSpecialties() {
               aria-selected={activeTab === tab}
               aria-controls="specialty-panel"
               onClick={() => selectTab(tab)}
-              className={`h-11 shrink-0 rounded-full border px-6 text-sm font-medium ${activeTab === tab ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
+              className={`h-11 w-full rounded-full border px-4 text-sm font-medium sm:w-auto sm:px-6 ${activeTab === tab ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
             >
               {tab}
             </button>

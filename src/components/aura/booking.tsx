@@ -45,7 +45,7 @@ export function buildWhatsAppUrl(request?: BookingRequest) {
     );
     if (request.notes) lines.push(`Observações: ${request.notes}`);
   }
-  return `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 const BookingContext = createContext<{ openBooking: (treatment?: string) => void } | null>(null);
