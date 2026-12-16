@@ -131,12 +131,12 @@ export function AvivahSpecialties() {
           className="mt-8 grid items-center gap-8 lg:grid-cols-12"
         >
           <div className="lg:col-span-5">
-            <p className="text-base leading-7 text-muted-foreground">
+            <p className="type-body text-muted-foreground">
               {specialties[activeTab].description}
             </p>
             <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-3">
               {specialties[activeTab].items.map((item) => (
-                <li key={item} className="border-b border-border pb-3 text-sm">
+                <li key={item} className="type-small border-b border-border pb-3">
                   • {item}
                 </li>
               ))}
