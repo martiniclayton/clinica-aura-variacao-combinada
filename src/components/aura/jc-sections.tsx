@@ -108,7 +108,7 @@ export function TrustBar() {
               <span className="type-title block">
                 {value} · {label}
               </span>
-              <span className="type-body text-muted-foreground">{detail}</span>
+              <span className="type-small text-muted-foreground">{detail}</span>
             </p>
           </div>
         ))}
@@ -202,7 +202,7 @@ export function JcTechnology() {
               className="rounded-[20px] border border-border bg-card p-5"
             >
               <h3 className="type-title text-foreground">{technology.name}</h3>
-              <p className="type-body mt-2 text-muted-foreground">{technology.description}</p>
+              <p className="type-small mt-2 text-muted-foreground">{technology.description}</p>
             </article>
           ))}
         </div>
@@ -236,7 +236,7 @@ export function JcTeam() {
               Profissional responsável
             </span>
             <h2 className="type-headline mt-6 text-foreground">{lead.name}</h2>
-            <p className="type-title mt-2 text-foreground">{lead.role}</p>
+            <p className="type-small mt-2 text-muted-foreground">{lead.role}</p>
             <p className="type-body mt-3 text-muted-foreground">{lead.description}</p>
           </div>
         </div>
