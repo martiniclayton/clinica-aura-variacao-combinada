@@ -15,10 +15,10 @@ export function Footer() {
         <div className={`${CONTAINER} py-12 md:py-16`}>
           <div className="grid gap-10 md:grid-cols-12 md:gap-8">
             <div className="flex flex-col gap-4 md:col-span-5">
-              <span className="text-2xl font-light tracking-tight text-foreground">
+              <span className="type-statement text-foreground">
                 {CLINIC.name}
               </span>
-              <p className="type-body max-w-xs text-muted-foreground">
+              <p className="type-small max-w-xs text-muted-foreground">
                 Naturalidade, escuta e precisão clínica em cada etapa do cuidado com a sua pele.
               </p>
             </div>
@@ -63,7 +63,7 @@ export function Footer() {
           </div>
 
           <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm font-medium tracking-tight text-foreground">
+            <span className="type-small font-medium text-foreground">
               {CLINIC.name}
             </span>
             <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -74,7 +74,7 @@ export function Footer() {
                 Termos de Uso
               </a>
             </div>
-            <span className="text-xs font-normal text-muted-foreground">
+            <span className="type-small text-muted-foreground">
               © 2026 {CLINIC.name}. Todos os direitos reservados.
             </span>
           </div>
