@@ -1,22 +1,28 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
 const SELECTOR = ".reveal, .reveal-mask, .reveal-group";
-const GROUP_CLEANUP_MS = 2600;
+const GROUP_CLEANUP_MS = 1200;
+
+/** Stagger padrão do reveal (link na bio): 70ms, máx. 6 passos. */
+export const REVEAL_STAGGER_MS = 70;
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Stagger helper: `style={revealDelay(index * 80)}` on a `.reveal` / `.reveal-mask` element. */
+/** Stagger helper: `style={revealDelay(index * REVEAL_STAGGER_MS)}` on a `.reveal` / `.reveal-mask` element. */
 export function revealDelay(ms: number): CSSProperties {
-  return { "--reveal-delay": `${ms}ms` } as CSSProperties;
+  const snapped = Math.min(350, Math.round(ms / REVEAL_STAGGER_MS) * REVEAL_STAGGER_MS);
+  return { "--reveal-delay": `${snapped}ms` } as CSSProperties;
 }
 
 /**
- * Scroll reveal, once per element. Elements with `.reveal` (fade up) or
- * `.reveal-mask` (bottom-to-top mask) animate the first time they enter the
- * viewport; `.reveal-mask` children of a `.reveal-group` animate together when
- * the group enters. Styles live in src/styles.css. Anything already on screen
- * when the page loads stays visible, so nothing flashes, and visitors who
- * prefer reduced motion (or have no script) always see the content.
+ * Scroll reveal padronizado pelo link na bio aprovado (18/12/2026):
+ * opacity 0 + translateY(24px), threshold 0.12, rootMargin -8% embaixo,
+ * stagger de 70ms (máx. 6 passos), easing premium, uma única vez.
+ * Além dos elementos com .reveal/.reveal-mask/.reveal-group, todos os
+ * filhos diretos das seções do <main> (fora o hero, primeira seção) e do
+ * rodapé entram automaticamente — sem duplicar animação aninhada, sem
+ * tocar header/slider e sem esconder nada se o script não rodar (a classe
+ * .reveal-auto só existe via JS) ou com prefers-reduced-motion.
  */
 export function useScrollReveal() {
   useLayoutEffect(() => {
@@ -41,31 +47,64 @@ export function useScrollReveal() {
         element.removeAttribute("data-reveal");
       };
       element.addEventListener("animationend", onEnd);
+      const fallback = window.setTimeout(() => {
+        timers.delete(fallback);
+        element.removeAttribute("data-reveal");
+      }, 1400);
+      timers.add(fallback);
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
+          // Blocos mais altos que a tela nunca atingem 12% de área visível:
+          // para eles basta o topo cruzar a linha de -8% da viewport.
+          const tall = entry.boundingClientRect.height > window.innerHeight;
+          if (entry.intersectionRatio < 0.12 && !tall) continue;
           observer.unobserve(entry.target);
           show(entry.target);
         }
       },
-      { rootMargin: "0px 0px -12% 0px" },
+      { threshold: [0, 0.12], rootMargin: "0px 0px -8% 0px" },
     );
 
-    const register = (element: Element) => {
+    const EXCLUDED =
+      "header, nav, input, [data-no-reveal], [class*='before-after'], [class*='antes-depois'], [class*='slider'], [data-ba]";
+
+    const register = (element: Element, auto: boolean) => {
       if (seen.has(element)) return;
       seen.add(element);
       if (element.classList.contains("reveal-mask") && element.closest(".reveal-group")) return;
-      if (element.getBoundingClientRect().top < window.innerHeight) return;
+      if (auto) {
+        if (element.closest(EXCLUDED)) return;
+        // Já animado por um ancestral (reveal manual ou auto): não duplicar.
+        if (element.parentElement?.closest(".reveal, .reveal-mask, .reveal-group, .reveal-auto")) return;
+        // Bloco que já anima por dentro (reveal manual) não anima de novo por fora.
+        if (element.querySelector(".reveal, .reveal-mask, .reveal-group")) return;
+        const siblings = element.parentElement
+          ? Array.from(element.parentElement.children).filter(
+              (child) => !child.closest(EXCLUDED),
+            )
+          : [element];
+        const index = Math.max(0, siblings.indexOf(element));
+        element.classList.add("reveal-auto");
+        (element as HTMLElement).style.setProperty(
+          "--reveal-delay",
+          `${(index % 6) * REVEAL_STAGGER_MS}ms`,
+        );
+      }
       element.setAttribute("data-reveal", "hidden");
       observer.observe(element);
     };
 
     const scan = (root: Element) => {
-      if (root.matches(SELECTOR)) register(root);
-      root.querySelectorAll(SELECTOR).forEach(register);
+      if (root.matches(SELECTOR)) register(root, false);
+      root.querySelectorAll(SELECTOR).forEach((el) => register(el, false));
+      const autoRoot = root === document.body ? document : root;
+      autoRoot
+        .querySelectorAll("main section:not(:first-of-type) > *, footer > *")
+        .forEach((el) => register(el, true));
     };
 
     scan(document.body);
@@ -83,6 +122,9 @@ export function useScrollReveal() {
       mutations.disconnect();
       timers.forEach((timer) => window.clearTimeout(timer));
       document.querySelectorAll("[data-reveal]").forEach((el) => el.removeAttribute("data-reveal"));
+      document
+        .querySelectorAll(".reveal-auto")
+        .forEach((el) => el.classList.remove("reveal-auto"));
     };
   }, []);
 }
