@@ -7,7 +7,7 @@ import { CONTAINER } from "./section-heading";
 export function Footer() {
   const { openBooking } = useBooking();
   const linkClass =
-    "type-small text-muted-foreground transition-colors duration-200 hover:text-foreground";
+    "link-underline type-small w-fit text-muted-foreground transition-colors duration-300 ease-calm hover:text-foreground";
 
   return (
     <footer id="contato" className="px-3 pb-3 sm:px-5 sm:pb-5">

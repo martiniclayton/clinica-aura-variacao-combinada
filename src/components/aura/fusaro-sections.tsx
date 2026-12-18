@@ -156,12 +156,12 @@ export function FusaroAbout() {
             const photo = structurePhotos[index];
             if (!photo) return null;
             return (
-              <figure className="h-full min-w-0 overflow-hidden rounded-2xl border border-border bg-card">
+              <figure className="aura-zoom h-full min-w-0 overflow-hidden rounded-2xl border border-border bg-card">
                 <img
                   src={photo.src}
                   alt={photo.alt}
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aura-card-img aspect-[4/3] w-full object-cover"
                 />
                 <figcaption className="type-title px-4 py-3 text-foreground">
                   {photo.title}

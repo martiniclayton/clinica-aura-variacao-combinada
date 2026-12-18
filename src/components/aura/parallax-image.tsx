@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 /** Share of the frame's height the photo extends beyond it on each side. */
-const OVERSCAN = 0.15;
+const OVERSCAN = 0.08;
 
 /**
  * Background photo that drifts slower than the page while its frame crosses
@@ -63,7 +63,7 @@ export function ParallaxImage({
       width={width}
       height={height}
       className={cn(
-        "absolute inset-x-0 -top-[15%] -z-20 h-[130%] w-full object-cover will-change-transform",
+        "absolute inset-x-0 -top-[8%] -z-20 h-[116%] w-full object-cover will-change-transform",
         className,
       )}
     />

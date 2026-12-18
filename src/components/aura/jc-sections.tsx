@@ -7,6 +7,7 @@ import { buildWhatsAppUrl } from "./booking";
 import { TEAM } from "./content";
 import { WhatsAppIcon } from "./whatsapp-icon";
 import { pillButtonVariants } from "./pill-button";
+import { revealDelay } from "./reveal";
 import { CONTAINER } from "./section-heading";
 
 function WhatsAppLink({ className = "" }: { className?: string }) {
@@ -39,18 +40,29 @@ export function JcHero() {
     >
       <div className={`${CONTAINER} !max-w-[1400px]`}>
         <div className="grid overflow-hidden rounded-[24px] border border-border bg-secondary lg:min-h-[560px] lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="reveal flex flex-col justify-center px-5 py-6 text-foreground sm:px-10 sm:py-12 lg:px-14">
-            <Eyebrow>Cuidado individualizado</Eyebrow>
-            <h1 className="type-display mt-3 max-w-2xl text-foreground sm:mt-7">
+          <div className="flex flex-col justify-center px-5 py-6 text-foreground sm:px-10 sm:py-12 lg:px-14">
+            <span className="hero-rise block">
+              <Eyebrow>Cuidado individualizado</Eyebrow>
+            </span>
+            <h1
+              className="hero-rise type-display mt-3 max-w-2xl text-foreground sm:mt-7"
+              style={revealDelay(80)}
+            >
               Naturalidade, cuidado e precisão em cada detalhe
             </h1>
-            <p className="type-small mt-4 font-medium text-foreground">
+            <p className="hero-rise type-small mt-4 font-medium text-foreground" style={revealDelay(160)}>
               Estética facial e corporal
             </p>
-            <p className="type-body mt-2 max-w-lg text-muted-foreground">
+            <p
+              className="hero-rise type-body mt-2 max-w-lg text-muted-foreground"
+              style={revealDelay(240)}
+            >
               Avaliação individual e cuidados pensados para respeitar seus objetivos.
             </p>
-            <div className="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row">
+            <div
+              className="hero-rise mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row"
+              style={revealDelay(320)}
+            >
               <WhatsAppLink className="w-full px-5 sm:w-auto" />
               <a
                 href="#especialidades"
@@ -65,7 +77,7 @@ export function JcHero() {
               <img
                 src="/media/hero-poster.jpg"
                 alt="Ambiente de atendimento da clínica"
-                className="size-full object-cover object-[54%_50%]"
+                className="hero-zoom size-full object-cover object-[54%_50%]"
                 width={1200}
                 height={1500}
               />
@@ -185,14 +197,14 @@ export function JcTechnology() {
             acompanhamento próximo.
           </p>
         </div>
-        <figure className="reveal mt-8 overflow-hidden rounded-[20px] border border-border bg-card">
+        <figure className="aura-card reveal mt-8 overflow-hidden rounded-[20px] border border-border bg-card">
           <img
             src="/media/tratamento-ultrassom-microfocado.jpg"
             alt="Equipamento utilizado em avaliação e protocolo"
             width={1200}
             height={700}
             loading="lazy"
-            className="h-[320px] w-full object-cover sm:h-[430px]"
+            className="aura-card-img h-[320px] w-full object-cover sm:h-[430px]"
           />
           <figcaption className="type-small border-t border-border px-5 py-4 text-muted-foreground">
             Tecnologia indicada conforme avaliação individual.
@@ -202,7 +214,7 @@ export function JcTechnology() {
           {CLINIC.technologies.slice(0, 3).map((technology) => (
             <article
               key={technology.name}
-              className="rounded-[20px] border border-border bg-card p-5"
+              className="aura-card rounded-[20px] border border-border bg-card p-5"
             >
               <h3 className="type-title text-foreground">{technology.name}</h3>
               <p className="type-small mt-2 text-muted-foreground">{technology.description}</p>

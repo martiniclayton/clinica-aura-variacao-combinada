@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { getRouteApi } from "@tanstack/react-router";
 
+import { revealDelay } from "./reveal";
 import { CONTAINER } from "./section-heading";
 
 const routeApi = getRouteApi("/");
@@ -104,12 +105,15 @@ export function AvivahSpecialties() {
       className="scroll-mt-24 border-y border-border bg-card py-12 sm:py-16 lg:py-20"
     >
       <div className={CONTAINER}>
-        <p className="type-eyebrow text-muted-foreground">Especialidades</p>
-        <h2 className="type-headline mt-4">Cuidado completo em diferentes áreas</h2>
+        <p className="reveal type-eyebrow text-muted-foreground">Especialidades</p>
+        <h2 className="reveal type-headline mt-4" style={revealDelay(80)}>
+          Cuidado completo em diferentes áreas
+        </h2>
         <div
           role="tablist"
           aria-label="Especialidades"
-          className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+          className="reveal mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+          style={revealDelay(160)}
         >
           {(Object.keys(specialties) as Specialty[]).map((tab) => (
             <button
@@ -119,16 +123,17 @@ export function AvivahSpecialties() {
               aria-selected={activeTab === tab}
               aria-controls="specialty-panel"
               onClick={() => selectTab(tab)}
-              className={`h-11 w-full rounded-full border px-4 text-sm font-medium sm:w-auto sm:px-6 ${activeTab === tab ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
+              className={`aura-btn h-11 w-full cursor-pointer rounded-full border px-4 text-sm font-medium sm:w-auto sm:px-6 ${activeTab === tab ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
             >
               {tab}
             </button>
           ))}
         </div>
         <div
+          key={activeTab}
           id="specialty-panel"
           role="tabpanel"
-          className="mt-8 grid items-center gap-8 lg:grid-cols-12"
+          className="aura-panel-in mt-8 grid items-center gap-8 lg:grid-cols-12"
         >
           <div className="lg:col-span-5">
             <p className="type-body text-muted-foreground">
@@ -144,13 +149,17 @@ export function AvivahSpecialties() {
           </div>
           <div className="grid grid-cols-2 gap-3 lg:col-span-7">
             {specialties[activeTab].photos.map((photo, index) => (
-              <img
+              <div
                 key={photo.src}
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                className={`h-full w-full rounded-[16px] object-cover ${"grayscale" in photo && photo.grayscale ? "grayscale" : ""} ${index === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]"}`}
-              />
+                className={`aura-card overflow-hidden rounded-[16px] ${index === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]"}`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className={`aura-card-img h-full w-full object-cover ${"grayscale" in photo && photo.grayscale ? "grayscale" : ""}`}
+                />
+              </div>
             ))}
           </div>
         </div>

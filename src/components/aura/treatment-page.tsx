@@ -30,12 +30,12 @@ function EvaluationCondition() {
 
 function TreatmentCard({ treatment }: { treatment: Treatment }) {
   return (
-    <article className="group relative isolate flex aspect-[4/5] min-h-[360px] flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
+    <article className="aura-card relative isolate flex aspect-[4/5] min-h-[360px] flex-col justify-end overflow-hidden rounded-[20px] bg-muted">
       <img
         src={treatment.image}
         alt={treatment.imageAlt}
         loading="lazy"
-        className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        className="aura-card-img absolute inset-0 -z-20 size-full object-cover"
       />
       <div aria-hidden="true" className="bg-scrim-card absolute inset-0 -z-10" />
       <div className="flex flex-col gap-2 p-6 text-primary-foreground">
@@ -124,7 +124,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
             >
               Uma visão geral do cuidado, para você chegar à avaliação com mais clareza.
             </SectionHeading>
-            <div className="reveal flex flex-col gap-5 lg:col-span-7" style={revealDelay(120)}>
+            <div className="reveal flex flex-col gap-5 lg:col-span-7" style={revealDelay(80)}>
               {treatment.whatIs.map((paragraph) => (
                 <p key={paragraph} className="type-body text-muted-foreground">
                   {paragraph}
@@ -144,7 +144,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
               Imagens ilustrativas. Os resultados variam conforme a avaliação e o acompanhamento
               individual, sem promessa de resultado idêntico.
             </SectionHeading>
-            <div className="reveal lg:col-span-7" style={revealDelay(120)}>
+            <div className="reveal lg:col-span-7" style={revealDelay(80)}>
               <BeforeAfter {...(treatment.comparison ?? GENERIC_COMPARISON)} />
             </div>
           </div>
@@ -169,7 +169,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
               </ul>
             </div>
             {treatment.contraindications ? (
-              <div className="reveal lg:col-span-7" style={revealDelay(120)}>
+              <div className="reveal lg:col-span-7" style={revealDelay(80)}>
                 <SectionHeading
                   eyebrow="Quando pode não ser indicado"
                   title="Informe sua saúde na avaliação"
@@ -202,7 +202,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                 <li
                   key={step.title}
                   className="reveal rounded-[20px] border border-border p-6"
-                  style={revealDelay(index * 90)}
+                  style={revealDelay(index * 80)}
                 >
                   <span className="type-eyebrow text-muted-foreground">
                     {String(index + 1).padStart(2, "0")}
@@ -232,10 +232,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
                 </div>
               </dl>
             </div>
-            <div
-              className="reveal grid gap-4 sm:grid-cols-2 lg:col-span-7"
-              style={revealDelay(120)}
-            >
+            <div className="reveal grid gap-4 sm:grid-cols-2 lg:col-span-7" style={revealDelay(80)}>
               <div className="rounded-[20px] border border-border p-6">
                 <h3 className="type-title">Cuidados antes</h3>
                 <ul className="mt-5 flex flex-col gap-3">
@@ -318,7 +315,7 @@ export function TreatmentPage({ treatment }: { treatment: Treatment }) {
               collapsible
               defaultValue={treatment.faqs[0]?.question}
               className="reveal border-t border-border lg:col-span-7"
-              style={revealDelay(120)}
+              style={revealDelay(80)}
             >
               {treatment.faqs.map((item) => (
                 <AccordionItem key={item.question} value={item.question}>
