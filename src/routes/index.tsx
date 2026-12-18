@@ -143,8 +143,8 @@ function Gallery() {
             [...RESULTS_GALLERY, ...RESULTS_GALLERY].map((photo, index) => (
               <figure
                 key={`${photo.src}-${index}`}
-                className="reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden bg-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"
-                style={revealDelay(Math.min(index, 4) * 90)}
+                className="aura-zoom reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden bg-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"
+                style={revealDelay(Math.min(index, 4) * 80)}
               >
                 <img
                   src={photo.src}
@@ -153,7 +153,7 @@ function Gallery() {
                   width={1104}
                   height={1472}
                   draggable={false}
-                  className="pointer-events-none size-full object-cover"
+                  className="aura-card-img pointer-events-none size-full object-cover"
                 />
                 <figcaption className="absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full bg-card/90 px-4 text-[0.8125rem] font-medium text-foreground shadow-sm backdrop-blur-md sm:bottom-5 sm:left-5">
                   {photo.caption}
@@ -180,7 +180,7 @@ function Results() {
           e objetivos. Arraste a alça central para comparar as imagens ilustrativas.
         </SectionHeading>
 
-        <div className="reveal flex flex-col gap-4 lg:col-span-7" style={revealDelay(120)}>
+        <div className="reveal flex flex-col gap-4 lg:col-span-7" style={revealDelay(80)}>
           <BeforeAfter
             beforeSrc="/media/resultado-antes.jpg"
             afterSrc="/media/resultado-depois.jpg"
@@ -212,11 +212,11 @@ function Faq() {
           collapsible
           defaultValue={FAQS[0].question}
           className="reveal border-t border-border lg:col-span-7"
-          style={revealDelay(120)}
+          style={revealDelay(80)}
         >
           {FAQS.map((item) => (
             <AccordionItem key={item.question} value={item.question} className="border-border">
-              <AccordionTrigger className="type-title gap-6 py-6 text-foreground hover:no-underline [&>svg]:size-5 [&>svg]:duration-300">
+              <AccordionTrigger className="type-title gap-6 py-6 text-foreground hover:no-underline [&>svg]:size-5">
                 {item.question}
               </AccordionTrigger>
               <AccordionContent className="type-body max-w-2xl pr-10 pb-7 text-muted-foreground">
@@ -313,7 +313,7 @@ function MobileWhatsApp() {
       aria-label={`Conversar pelo WhatsApp com ${CLINIC.name}`}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`fixed right-5 bottom-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] z-30 flex size-12 items-center justify-center rounded-full border border-foreground/80 bg-white text-foreground shadow-lg transition-[opacity,transform] duration-300 hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden ${
+      className={`fixed right-5 bottom-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] z-30 flex size-12 items-center justify-center rounded-full border border-foreground/80 bg-white text-foreground shadow-lg transition-[opacity,transform] duration-300 ease-calm active:scale-95 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden ${
         visible ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
