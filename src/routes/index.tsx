@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { BeforeAfter } from "@/components/aura/before-after";
 import { BookingProvider, buildWhatsAppUrl, useBooking } from "@/components/aura/booking";
 import { AvivahSpecialties } from "@/components/aura/avivah-sections";
-import { FAQS, PROCEDURES_STRIP, type TreatmentCategory } from "@/components/aura/content";
+import {
+  FAQS,
+  PROCEDURES_STRIP,
+  RESULTS_GALLERY,
+  type TreatmentCategory,
+} from "@/components/aura/content";
 import { Footer } from "@/components/aura/footer";
 import { FusaroAbout } from "@/components/aura/fusaro-sections";
 import {
@@ -62,6 +67,7 @@ function Index() {
         <ProceduresStrip />
         <TrustBar />
         <AvivahSpecialties />
+        <Gallery />
         <Results />
         <JcHowItWorks />
         <FusaroAbout />
@@ -105,6 +111,58 @@ function ProceduresStrip() {
           </ul>
         )}
       </Marquee>
+    </section>
+  );
+}
+
+function Gallery() {
+  return (
+    <section
+      id="resultados-reais"
+      aria-label="Resultados reais"
+      className="scroll-mt-24 pb-16 md:pb-24"
+    >
+      <div className={CONTAINER}>
+        <SectionHeading
+          eyebrow="Galeria"
+          title="Resultados reais"
+          className="reveal mb-10 md:mb-14"
+        >
+          Registros de procedimentos realizados na clínica, sempre com naturalidade e respeito aos
+          traços de cada paciente. Arraste para o lado para ver mais.
+        </SectionHeading>
+      </div>
+      <div className="reveal-group">
+        <Marquee
+          label="galeria de fotos"
+          durationSeconds={60}
+          draggable
+          buttonClassName="top-3 right-3 sm:top-5 sm:right-5"
+        >
+          {(isCopy) =>
+            [...RESULTS_GALLERY, ...RESULTS_GALLERY].map((photo, index) => (
+              <figure
+                key={`${photo.src}-${index}`}
+                className="reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden bg-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"
+                style={revealDelay(Math.min(index, 4) * 90)}
+              >
+                <img
+                  src={photo.src}
+                  alt={isCopy || index >= RESULTS_GALLERY.length ? "" : photo.alt}
+                  loading="lazy"
+                  width={1104}
+                  height={1472}
+                  draggable={false}
+                  className="pointer-events-none size-full object-cover"
+                />
+                <figcaption className="absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full bg-card/90 px-4 text-[0.8125rem] font-medium text-foreground shadow-sm backdrop-blur-md sm:bottom-5 sm:left-5">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))
+          }
+        </Marquee>
+      </div>
     </section>
   );
 }
@@ -255,7 +313,7 @@ function MobileWhatsApp() {
       aria-label={`Conversar pelo WhatsApp com ${CLINIC.name}`}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`fixed right-5 bottom-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] z-30 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-[opacity,transform] duration-300 hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden ${
+      className={`fixed right-5 bottom-[max(5rem,calc(env(safe-area-inset-bottom)+4rem))] z-30 flex size-12 items-center justify-center rounded-full border border-foreground/80 bg-white text-foreground shadow-lg transition-[opacity,transform] duration-300 hover:scale-105 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden ${
         visible ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
