@@ -8,7 +8,8 @@ export const pillButtonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-primary/85",
+        primary:
+          "border border-foreground/80 bg-white text-foreground hover:bg-foreground hover:text-background",
         light: "bg-card text-foreground shadow-sm hover:bg-card/90",
         glass:
           "border border-black/10 bg-white/75 text-neutral-900 shadow-sm backdrop-blur-md hover:bg-white/90",

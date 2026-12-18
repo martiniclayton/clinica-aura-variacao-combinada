@@ -26,7 +26,6 @@ function WhatsAppLink({ className = "" }: { className?: string }) {
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <span className="type-eyebrow inline-flex items-center gap-3 text-muted-foreground">
-      <span className="h-px w-8 bg-foreground/30" />
       {children}
     </span>
   );
@@ -45,7 +44,9 @@ export function JcHero() {
             <h1 className="type-display mt-3 max-w-2xl text-foreground sm:mt-7">
               Naturalidade, cuidado e precisão em cada detalhe
             </h1>
-            <p className="type-small mt-4 font-medium text-foreground">Estética facial e corporal</p>
+            <p className="type-small mt-4 font-medium text-foreground">
+              Estética facial e corporal
+            </p>
             <p className="type-body mt-2 max-w-lg text-muted-foreground">
               Avaliação individual e cuidados pensados para respeitar seus objetivos.
             </p>
@@ -105,10 +106,12 @@ export function TrustBar() {
           <div key={label} className="flex items-start gap-3 px-1 sm:items-center sm:px-2">
             <Icon className="mt-0.5 size-5 shrink-0 text-foreground sm:mt-0" aria-hidden="true" />
             <p className="text-foreground">
-              <span className="type-small block">
+              <span className="type-small block font-medium">
                 {value} · {label}
               </span>
-              <span className="type-body text-muted-foreground">{detail}</span>
+              <span className="block text-[15px] leading-[1.55] font-light text-muted-foreground">
+                {detail}
+              </span>
             </p>
           </div>
         ))}
@@ -228,7 +231,7 @@ export function JcTeam() {
             <img
               src="/media/dra-helena-consultorio.jpg"
               alt={lead.imageAlt}
-              className="h-[280px] w-[220px] rounded-[24px] border border-border object-cover object-center"
+              className="aspect-[4/5] h-auto w-full max-w-[420px] rounded-[24px] border border-border object-cover object-top lg:max-w-[520px]"
             />
           </div>
           <div className="lg:col-span-6">

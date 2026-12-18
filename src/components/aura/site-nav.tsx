@@ -34,9 +34,11 @@ export function SiteNav({ forceSolid = false }: { forceSolid?: boolean }) {
   return (
     <header
       data-solid={solid}
-      className="fixed inset-x-0 top-3 z-40 px-3 transition-[top] duration-300 ease-calm sm:px-5 sm:top-5"
+      className={`fixed inset-x-0 z-40 transition-all duration-300 ease-calm ${solid ? "top-0 px-0" : "top-3 px-3 sm:top-5 sm:px-5"}`}
     >
-      <div className="mx-auto w-full max-w-[1320px] rounded-full border border-border bg-background/95 text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md">
+      <div
+        className={`mx-auto w-full border text-foreground backdrop-blur-md transition-all duration-300 ease-calm ${solid ? "max-w-full rounded-none border-x-0 border-t-0 border-border bg-background/95 shadow-[0_12px_32px_-24px_rgba(0,0,0,0.45)]" : "max-w-[1320px] rounded-full border-border bg-background/95 shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]"}`}
+      >
         <div className="grid h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 sm:h-16 sm:gap-4 sm:px-7 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-2 lg:px-3 xl:px-7">
           <a
             href="/"
