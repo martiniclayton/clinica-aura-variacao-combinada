@@ -319,6 +319,16 @@
   .reveal-mask[data-reveal="hidden"],
   .reveal-group[data-reveal="hidden"] .reveal-mask {
     opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .reveal-auto[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .reveal-auto[data-reveal="in"] {
+    animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 
   .reveal[data-reveal="in"] {
