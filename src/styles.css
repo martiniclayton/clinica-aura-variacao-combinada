@@ -31,7 +31,8 @@
 
 @theme inline {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-aura: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -129,7 +130,8 @@
   );
   /* Review stars */
   --rating: oklch(0.79 0.16 82);
-  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-aura: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark {
@@ -272,25 +274,26 @@
 }
 
 /*
- * Motion: calm, editorial. One easing (--ease-calm), 0.6s to 1.1s, transform /
- * opacity / clip-path only, everything off under prefers-reduced-motion.
- * Keyframes leave `to` out where possible so the element's own hover styles
- * keep working once the animation has ended.
+ * Motion premium Aura: um easing (cubic-bezier(.16,1,.3,1) via --ease-aura /
+ * --ease-calm), só transform/opacity (exceções pedidas: fundo/sombra/borda do
+ * header e altura do FAQ), hover só em aparelho com hover+ponteiro fino
+ * (mobile nunca fica com hover preso nem escurece vizinhos) e tudo desligado
+ * em prefers-reduced-motion. Classes reutilizáveis: .reveal/.reveal-mask/
+ * .reveal-group (scroll, stagger 80ms via revealDelay), .hero-rise/.hero-zoom,
+ * .aura-btn, .aura-card/.aura-zoom + .aura-card-img, .link-underline,
+ * .aura-header/.aura-header-bar, .marquee-track, .aura-panel-in.
  */
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(24px);
   }
 }
 
-@keyframes reveal-mask {
+@keyframes reveal-soft {
   from {
-    clip-path: inset(100% 0 0 0);
-    transform: translateY(18px);
-  }
-  to {
-    clip-path: inset(0);
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
   }
 }
 
@@ -300,48 +303,55 @@
   }
 }
 
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /*
  * Scroll reveal, once per element: reveal.tsx sets data-reveal="hidden" on
  * elements below the fold and "in" when they enter the viewport. Without the
  * attribute (no script, reduced motion) the content is simply visible.
  */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal[data-reveal="hidden"] {
+  .reveal[data-reveal="hidden"],
+  .reveal-mask[data-reveal="hidden"],
+  .reveal-group[data-reveal="hidden"] .reveal-mask {
     opacity: 0;
   }
 
-  .reveal-mask[data-reveal="hidden"],
-  .reveal-group[data-reveal="hidden"] .reveal-mask {
-    clip-path: inset(100% 0 0 0);
-  }
-
   .reveal[data-reveal="in"] {
-    animation: reveal-up 0.9s var(--ease-calm) var(--reveal-delay, 0ms) both;
+    animation: reveal-up 0.9s var(--ease-aura) var(--reveal-delay, 0ms) both;
   }
 
   .reveal-mask[data-reveal="in"],
   .reveal-group[data-reveal="in"] .reveal-mask {
-    animation: reveal-mask 1.1s var(--ease-calm) var(--reveal-delay, 0ms) both;
+    animation: reveal-soft 1s var(--ease-aura) var(--reveal-delay, 0ms) both;
+  }
+
+  /* Troca de aba/painel: fade + rise curto */
+  .aura-panel-in {
+    animation: reveal-up 0.6s var(--ease-aura) both;
+  }
+
+  /* FAQ: resposta entra suave junto da abertura (altura é do Radix) */
+  [data-state="open"] > .faq-answer {
+    animation: reveal-up 0.55s var(--ease-aura) both;
   }
 }
 
-/* Hero entrance: staggered fade up, delay through --reveal-delay */
+/* Hero entrance: staggered fade up, delay through --reveal-delay (80ms steps) */
 @utility hero-rise {
   @media (prefers-reduced-motion: no-preference) {
-    animation: reveal-up 1s var(--ease-calm) var(--reveal-delay, 0ms) both;
+    animation: reveal-up 1s var(--ease-aura) var(--reveal-delay, 0ms) both;
   }
 }
 
-/* Hero background settles from a slight zoom */
+/* Hero image settles from a slight zoom; poster stays visible from frame 1 */
 @utility hero-zoom {
   @media (prefers-reduced-motion: no-preference) {
-    animation: hero-zoom 2.5s var(--ease-calm) both;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+    animation: hero-zoom 2.2s var(--ease-aura) both;
   }
 }
 
@@ -350,6 +360,123 @@
   @media (prefers-reduced-motion: no-preference) {
     animation: marquee 40s linear infinite;
     will-change: transform;
+  }
+}
+
+/* Header fixa: expande às laterais ao rolar, com fundo/sombra/borda suaves */
+.aura-header {
+  transition:
+    top 0.55s var(--ease-aura),
+    padding 0.55s var(--ease-aura);
+}
+
+.aura-header-bar {
+  transition:
+    max-width 0.55s var(--ease-aura),
+    border-radius 0.55s var(--ease-aura),
+    background-color 0.45s var(--ease-aura),
+    border-color 0.45s var(--ease-aura),
+    box-shadow 0.45s var(--ease-aura);
+}
+
+/* Botão: lift + sombra no hover, seta desliza, press no active */
+.aura-btn {
+  transition:
+    transform 0.35s var(--ease-aura),
+    box-shadow 0.35s var(--ease-aura),
+    background-color 0.35s var(--ease-aura),
+    color 0.35s var(--ease-aura),
+    border-color 0.35s var(--ease-aura);
+}
+
+.aura-btn svg {
+  transition: transform 0.35s var(--ease-aura);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aura-btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* Card: lift + sombra; imagem interna com zoom 1.04 (.aura-zoom = só zoom) */
+.aura-card {
+  transition:
+    transform 0.5s var(--ease-aura),
+    box-shadow 0.5s var(--ease-aura);
+}
+
+.aura-card-img {
+  transition: transform 0.8s var(--ease-aura);
+}
+
+/* Link: underline animado por scaleX (transform), foco visível também */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-aura);
+}
+
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hover de verdade apenas: nada de hover preso/escurecer outros no mobile */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .aura-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.35);
+  }
+
+  .aura-btn:hover svg.lucide-arrow-right {
+    transform: translateX(3px);
+  }
+
+  .aura-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.35);
+  }
+
+  .aura-card:hover .aura-card-img,
+  .aura-zoom:hover .aura-card-img {
+    transform: scale(1.04);
+  }
+
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Marquee pausa no hover (CSS) e com foco dentro; draggable pausa no JS */
+  .marquee-track:hover,
+  .marquee-wrap:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Reduced motion desliga o sistema inteiro */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
   }
 }
 
